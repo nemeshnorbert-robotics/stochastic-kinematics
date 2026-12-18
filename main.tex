@@ -1,28 +1,27 @@
 
 \documentclass[12pt]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[russian]{babel}
 \usepackage{amssymb}
 \usepackage{amsmath}
-\usepackage{mathrsfs}
-\usepackage{esvect}
 \usepackage[left=2cm, right=2cm, top=2cm, bottom=2cm,
     bindingoffset=0cm]{geometry}
 \usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue,
     pdfborder={0 0 0}]{hyperref}
 \usepackage{enumitem}
 
-\hypersetup{frenchlinks=true}
+\hypersetup{frenchlinks=true,pdflang=en}
 
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Лемма}
-\newtheorem{proposition}[theorem]{Предложение}
-\newtheorem{remark}[theorem]{Замечание}
-\newtheorem{corollary}[theorem]{Следствие}
-\newtheorem{definition}[theorem]{Определение}
-\newtheorem{example}[theorem]{Пример}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 
 \newenvironment{proof}{\par $\triangleleft$}{$\triangleright$}
+
+\newcommand{\crossop}[1]{{[#1]}_{\times}}
 
 \pagestyle{plain}
 
@@ -30,73 +29,69 @@
 
 \begin{center}
 
-    \Large \textbf{Преобразования кинематических величин при переходе между разными системами координат}\\[0.5cm]
-    \small {Немеш Н. Т.}\\[0.5cm]
+    \Large \textbf{Kinematic Transformations Between Coordinate Frames}\\[0.5cm]
+    \small {Norbert T. Nemesh}\\[0.5cm]
 
 \end{center}
-\date{March 2022}
 
-\section{Справочные материалы}
 
-\subsection{Некоторые свойства ортогональных матриц и векторного произведения}
+\section{Preliminaries}
 
-Пусть $a$, $b$ и $c$ -- три вектора из $\mathbb{R}^3$.
-Тогда, векторное произвдение будем обозначать через $a \times b$, a скалярное
-через $\langle a,b\rangle$.
+\subsection{Orthogonal matrices and the cross product}
 
-Напомним определение смешанного произвдения
-$$
-    (a, b, c)=\langle a, b\times c\rangle
-$$
-Поскольку,
-$$
-    (a, b, c)=\det[a, b, c],
-$$
-то смешанное произвдение (как и определитель) меняет знак при перестановке любых двух
-соседних аргументов.
+For vectors $a,b,c\in\mathbb{R}^3$, write $a\times b$ for the cross product
+and $\langle a,b\rangle$ for the inner product.
+
+The scalar triple product is defined by
+\[
+    (a,b,c)=\langle a,b\times c\rangle=\det[a,b,c],
+\]
+where $a,b,c$ are written as columns in a positively oriented orthonormal
+basis. Thus exchanging any two arguments changes the sign of the scalar
+triple product.
 
 
 \begin{definition}
-    Пусть $a$ и $b$ -- два вектора из $R^3$.
-    Поскольку векторное произведение линейно по каждому аргументу,
-    то корректно определен линейный оператор
-    $$
-        [a]_\times : \mathbb{R}^3\to\mathbb{R}^3: x\mapsto a\times x
-    $$
+    For $a\in\mathbb{R}^3$, let $\crossop{a}$ denote the linear operator of
+    left cross multiplication by $a$:
+    \[
+        \crossop{a} : \mathbb{R}^3\to\mathbb{R}^3,\quad x\mapsto a\times x.
+    \]
 \end{definition}
 
 \begin{proposition}
-    Пусть $a, b\in\mathbb{R}^3$, тогда
+    Let $a,b\in\mathbb{R}^3$ be column vectors and let $E$ be the identity
+    matrix. Then
     \begin{enumerate}[label = (\roman*)]
-        \item $[a]_\times b=-[b]_\times a$
-        \item $([a]_\times)^T=-[a]_\times$
-        \item $[a]_\times [b]_\times=b a^T - (a^T b) E$
+        \item $\crossop{a} b=-\crossop{b} a$
+        \item ${(\crossop{a})}^T=-\crossop{a}$
+        \item $\crossop{a} \crossop{b}=b a^T - (a^T b) E$
     \end{enumerate}
 \end{proposition}
 \begin{proof}
-    $(i)$ Непосредственно из определения
-    $$
-        [a]_\times b=a \times b=-b \times a=-[b]_\times a
-    $$
-    $(ii)$ Пусть $x,y\in\mathbb{R}^3$, тогда
-    $$
+    \textup{(i)} By antisymmetry of the cross product,
+    \[
+        \crossop{a} b=a \times b=-b \times a=-\crossop{b} a
+    \]
+    \textup{(ii)} For any $x,y\in\mathbb{R}^3$,
+    \[
         \begin{aligned}
-            \langle y, [a]_\times^T x\rangle
-             & =\langle [a]_\times y, x\rangle  \\
-             & =\langle x, [a]_\times y\rangle  \\
+            \langle y, \crossop{a}^T x\rangle
+             & =\langle \crossop{a} y, x\rangle  \\
+             & =\langle x, \crossop{a} y\rangle  \\
              & =\langle x, a\times y\rangle     \\
              & =(x, a, y)                       \\
              & =-(y, a, x)                      \\
              & =-\langle y, a\times x\rangle    \\
-             & =-\langle y, [a]_\times x\rangle
+             & =-\langle y, \crossop{a} x\rangle
         \end{aligned}
-    $$
-    Поскольку $x,y\in\mathbb{R}^3$ произвольны, то $([a]_\times)^T=-[a]_\times$
+    \]
+    Since $x$ and $y$ are arbitrary, ${(\crossop{a})}^T=-\crossop{a}$.
 
-    $(iii)$ Пусть $x\in\mathbb{R}^3$, тогда
-    $$
+    \textup{(iii)} For any $x\in\mathbb{R}^3$, the vector triple product identity gives
+    \[
         \begin{aligned}
-            \,[a]_\times [b]_\times x
+            \,\crossop{a} \crossop{b} x
              & = a \times (b \times x)                        \\
              & =\langle a, x\rangle b - \langle a, b\rangle x \\
              & =(a^T x) b - (a^T b) x                         \\
@@ -104,28 +99,27 @@ $$
              & =(b a^T) x - (a^T b) x                         \\
              & =(b a^T  - (a^T b) E)x                         \\
         \end{aligned}
-    $$
-    Поскольку $x\in\mathbb{R}^3$
-    произвольно $[a]_\times [b]_\times=b a^T - (a^T b) E$.
+    \]
+    Since $x$ is arbitrary, $\crossop{a}\crossop{b}=b a^T-(a^T b)E$.
 \end{proof}
 
 \begin{proposition}
-    Пусть $M$ -- произвольная матрица и $u,v\in\mathbb{R}^3$, тогда
-    $$
+    For any real $3\times3$ matrix $M$ and any $u,v\in\mathbb{R}^3$,
+    \[
         M^T(M u\times M v)=\det(M) (u \times v)
-    $$
-    В частности, для любой ортогональной матрицы $Q$
-    $$
+    \]
+    In particular, for any orthogonal matrix $Q$,
+    \[
         Qu\times Qv=\det(Q) Q(u\times v)
-    $$
-    Наконец, если $R$ -- матрица вращения $\mathbb{R}^3$, то
+    \]
+    If $R$ is a rotation matrix in $\mathbb{R}^3$, then
     \begin{equation}\label{eq:1}
         Ru\times Rv=R(u\times v)
     \end{equation}
 \end{proposition}
 \begin{proof}
-    Пусть $x\in\mathbb{R}^3$, тогда
-    $$
+    For any $x\in\mathbb{R}^3$,
+    \[
         \begin{aligned}
             \det(M)\langle x, u\times v\rangle
              & =\det(M)(x,u,v)                      \\
@@ -136,573 +130,491 @@ $$
              & =\langle Mx, Mu\times Mv\rangle      \\
              & =\langle x, M^T(Mu \times Mv)\rangle
         \end{aligned}
-    $$
-    Поскольку $x\in\mathbb{R}^3$
-    произвольно, то $\det(M) (u\times v)=M^T(Mu\times Mv)$.
+    \]
+    Since $x$ is arbitrary, $\det(M)(u\times v)=M^T(Mu\times Mv)$.
 
-    Если в качестве $M$ взять ортогональную матрицу $Q$, то так как $Q^T=Q^{-1}$,
-    то $\det(Q)(u\times v)=Q^{-1}(Qu\times Qv)$. Откуда
-    $$
-        Qu\times Qv=\det(Q) Q(u\times v).
-    $$
-    Осталось напомнить, что у матриц вращения определитель равен $1$.
+    If $Q$ is orthogonal, then $Q^T=Q^{-1}$. Left-multiplying the identity
+    by $Q$ gives
+    \[
+        Qu\times Qv=\det(Q)Q(u\times v).
+    \]
+    A rotation matrix has determinant $1$.
 \end{proof}
 
 \begin{proposition}
-    Пусть $R$ -- матрица вращения и $a$ -- произвольный вектор
-    в $\mathbb{R}^3$, тогда
+    Let $R$ be a rotation matrix and let $a\in\mathbb{R}^3$. Then
     \begin{enumerate}[label = (\roman*)]
         \item
               \begin{equation}
-                  [a]_\times R=R[R^Ta]_\times, \quad [Ra]_\times=R[a]_\times R^T
+                  \crossop{a} R=R\crossop{R^{T}a}, \quad \crossop{Ra}=R\crossop{a} R^T
               \end{equation}
         \item
               \begin{equation}
-                  (E+[a]_\times)R=R(E+[R^Ta]_\times)
+                  (E+\crossop{a})R=R(E+\crossop{R^{T}a})
               \end{equation}
         \item
               \begin{equation}
-                  (R(E+[a]_\times))^T=R^T(E-[Ra]_\times)
+                  {(R(E+\crossop{a}))}^T=R^T(E-\crossop{Ra})
               \end{equation}
         \item
-              $$
-                  (R(E+[a]_\times))^{-1}=R^T(E-[Ra]_\times)+o(\Vert a\Vert^2)
-              $$
+              \[
+                  {(R(E+\crossop{a}))}^{-1}
+                  =\frac{E-\crossop{a}+aa^T}{1+\Vert a\Vert^2}R^T
+                  =R^T(E-\crossop{Ra})+O(\Vert a\Vert^2),
+              \]
+              where the asymptotic formula holds as $a\to0$.
     \end{enumerate}
 \end{proposition}
 \begin{proof}
-    $(i)$ Пусть $x\in\mathbb{R}^3$, тогда
-    $$
+    \textup{(i)} For any $x\in\mathbb{R}^3$, equation~\eqref{eq:1} gives
+    \[
         \begin{aligned}
-            \,[a]_\times R x
+            \,\crossop{a} R x
              & = a\times Rx         \\
-             & = RR^Ta\times Rx     \\
-             & = R(R^Ta\times x)    \\
-             & = R([R^Ta]_\times x) \\
+             & = RR^{T}a\times Rx     \\
+             & = R(R^{T}a\times x)    \\
+             & = R(\crossop{R^{T}a} x) \\
         \end{aligned}
-    $$
-    Поскольку $x\in\mathbb{R}^3$ произвольно $[a]_\times R=R[R^Ta]_\times$.
+    \]
+    Since $x$ is arbitrary, $\crossop{a} R=R\crossop{R^{T}a}$.
 
-    Заменяя $a$ на $Ra$ получим $[Ra]_\times R=R[R^TRa]_\times$. Откуда
-    $$
-        [Ra]_\times=[Ra]_\times RR^T=([Ra]_\times R)R^T
-        =R[R^TRa]_\times R^T=R[a]_\times R^T
-    $$
+    Replacing $a$ by $Ra$ gives $\crossop{Ra} R=R\crossop{R^{T}Ra}$. Hence
+    \[
+        \crossop{Ra}=\crossop{Ra} RR^T=(\crossop{Ra} R)R^T
+        =R\crossop{R^{T}Ra} R^T=R\crossop{a} R^T
+    \]
 
-    $(iii)$ Так как $[a]_\times^T=-[a]_\times$, то
-    $$
-        \begin{aligned}
-            (R(E+[a]_\times))^T
-             & =(E+[a]_\times)^T R^T \\
-             & =(E+[a]_\times^T) R^T \\
-             & =(E-[a]_\times) R^T   \\
-        \end{aligned}
-    $$
+    \textup{(ii)} Add $R$ to both sides of the first identity in \textup{(i)}.
 
-    $(ii)$ Из $(ii)$ следует, что
-    $$
-        \begin{aligned}
-            (E+[a]_\times) R
-             & = R+[a]_\times R     \\
-             & = R+R[R^Ta]_\times   \\
-             & = R(E+[R^Ta]_\times) \\
-        \end{aligned}
-    $$
+    \textup{(iii)} By skew-symmetry of $\crossop{a}$ and the second identity in
+    \textup{(i)},
+    \[
+        {(R(E+\crossop{a}))}^T=(E-\crossop{a})R^T
+        =R^T(E-\crossop{Ra}).
+    \]
 
-    $(iii)$ Из пункта $(ii)$ следует, что
-    $$
-        \begin{aligned}
-            R(E+[a]_\times) R^T(E-[Ra]_\times)
-             & =(R+R[a]_\times)(R^T - R^T[Ra]_\times)                                \\
-             & =R R^T+R[a]_\times R^T - R R^T[Ra]_\times- R[a]_\times R^T[Ra]_\times \\
-             & =E+R[a]_\times R^T - [Ra]_\times- R[a]_\times R^T[Ra]_\times          \\
-             & =E - R[a]_\times R^T[Ra]_\times                                       \\
-             & =E - R[a]_\times R^TR[a]_\times R^T                                   \\
-             & =E - R[a]_\times [a]_\times R^T                                       \\
-             & =E + o(\Vert a\Vert^2)                                                \\
-        \end{aligned}
-    $$
-    Откуда
-    $$
-        (R(E+[a]_\times))^{-1}=R^T(E-[Ra]_\times)+o(\Vert a\Vert^2)
-    $$
+    \textup{(iv)} We have $\crossop{a}a=0$ and
+    ${(\crossop{a})}^2=aa^T-\Vert a\Vert^2E$, so
+    \[
+        (E+\crossop{a})(E-\crossop{a}+aa^T)=E-{(\crossop{a})}^2+aa^T=(1+\Vert a\Vert^2)E.
+    \]
+    This gives the exact formula for the inverse. Since
+    $aa^T=O(\Vert a\Vert^2)$ and ${(1+\Vert a\Vert^2)}^{-1}
+    =1+O(\Vert a\Vert^2)$, the stated approximation follows.
 \end{proof}
 
 
-\subsection{Напоминания из теории многомерных нормальных распределений}
+\subsection{Multivariate normal distributions}
 
-\begin{definition} Пусть $\vv{\mu}\in\mathbb{R}^n$ -- $n$-мерный вектор,
-    и $\Sigma$ -- положительно определенная матрица размера $n\times n$. Тогда
-    случайный вектор $\pmb{X}=[X_1,\ldots,X_n]^T$ имеет многомерное
-    нормальное распределение если его плотность распределения  имеет вид
-    $$
-        f_{\pmb{X}}:\mathbb{R}^n\to\mathbb{R}
-        :\vv{x}\mapsto \frac{1}{(2\pi)^{n/2}\sqrt{\det(\Sigma)}}
+\begin{definition} Let $\boldsymbol{\mu}\in\mathbb{R}^n$ be the mean vector and
+    let $\Sigma$ be a real symmetric positive definite $n\times n$ covariance
+    matrix. A random vector $\boldsymbol{X}={[X_1,\ldots,X_n]}^T$ has the
+    nondegenerate multivariate normal distribution
+    $\mathcal{N}(\boldsymbol{\mu},\Sigma)$ if its density is
+    \[
+        f_{\boldsymbol{X}}(\boldsymbol{x})=\frac{1}{{(2\pi)}^{n/2}\sqrt{\det(\Sigma)}}
         \exp\left(
-        -\frac{1}{2}(\vv{x}-\vv{\mu})\Sigma^{-1}(\vv{x}-\vv{\mu})
-        \right).
-    $$
-    В этом случае мы будем писать
-    $\pmb{X}\sim \mathcal{N}(\vv{\mu}, \Sigma)$.
+        -\frac{1}{2}{(\boldsymbol{x}-\boldsymbol{\mu})}^T\Sigma^{-1}(\boldsymbol{x}-\boldsymbol{\mu})
+        \right),\qquad \boldsymbol{x}\in\mathbb{R}^n.
+    \]
 \end{definition}
 
-\begin{remark} Допустим, что случайный вектор $\pmb{X}$ имеет
-    многомерное нормальное распределение с параметрами $\vv{\mu}$ и $\Sigma$,
-    т.е. $\pmb{X}\sim \mathcal{N}(\vv{\mu}, \Sigma)$.
-    Пусть $A$ -- произвольная матрица размера $k\times n$
-    и $\vv{b}\in\mathbb{R}^k$ -- произвольный $k$-мерный вектор,
-    тогда случайный вектор $\pmb{Y}=A \pmb{X}+\vv{b}$ имеет многомерное
-    нормальное распределение, причем
-    $$
-        \pmb{Y}\sim\mathcal{N}(A\vv{\mu}+\vv{b}, A\Sigma A^T)
-    $$
+\begin{remark} Let $\boldsymbol{X}\sim\mathcal{N}(\boldsymbol{\mu},\Sigma)$,
+    let $A$ be a real $k\times n$ matrix, and let $\boldsymbol{b}\in\mathbb{R}^k$.
+    The vector $\boldsymbol{Y}=A\boldsymbol{X}+\boldsymbol{b}$ then has a
+    possibly degenerate normal distribution:
+    \[
+        \boldsymbol{Y}\sim\mathcal{N}(A\boldsymbol{\mu}+\boldsymbol{b}, A\Sigma A^T).
+    \]
+    Indeed, every linear combination of the coordinates of $\boldsymbol{Y}$
+    is a linear combination of the coordinates of $\boldsymbol{X}$ plus a
+    constant. This includes normal distributions of zero variance, corresponding
+    to constant random variables. If $\Sigma$ is positive definite, then
+    $A\Sigma A^T$ is positive definite if and only if $\operatorname{rank}A=k$.
+    If the rank is smaller, $\boldsymbol{Y}$ lies in a proper affine subspace
+    and has no density with respect to $k$-dimensional Lebesgue measure.
 \end{remark}
 
 
 
-\section{Преобразования кинематических величин при замене системы координат}
+\section{Transforming Kinematic Quantities Between Frames}
 
-В этом параграфе мы выведем формулы преобразования координат векторов
-различных кинематических величин: поза, скорость, угловая скорость, ускорение.
-Напомним, что поза -- это радиус-вектор и ориентация твердого тела.
-Во многих ситуациях мы будем считать, что эти величины имеют многомерное
-нормальное распределение и наша основная задача найти параметры
-этого распределения.
+Changing the basis of a physical vector, moving the reference point on a
+rigid body, and differentiating coordinates in a moving frame are different
+operations. Only a change of basis is performed by a rotation alone.
 
-Большинство векторных величин (поза, скорость, угловая скорость, ускорение)
-в нашем случае имеют простую модель. Если $\vv{x}$ некоторый вектор то мы
-будем считать, что к нему добваляется некоторый шум,
-т.е. случайный вектор с многомерным нормальным распределением с нулевым средним. 
-Такой случайный вектор мы будем обозначать $\pmb{x}$. Более подробно, 
-пусть $A$ некоторая система координат, тогда координаты $\pmb{x}$ в $A$ 
-будут иметь распределение $\mathcal{N}(x^A, \Sigma_x^A)$.
+\subsection{Position, Orientation, and Exact Transport}
 
-Мы также будем предполагать, что переходы между некоторыми системами
-координат нам точно не известны и имеют некоторый шум. Точнее
-пусть $\pmb{R}$ -- случайная велична описывающая матрицу перехода между
-двумя системами координат. Будем считать, что существует фиксированная матрица
-перехода $R$ и случайный вектор $\delta\pmb{\theta}\sim\mathcal{N}(0, \Sigma)$,
-такие, что $\pmb{R}=R(E+[\delta\pmb{\theta}]_\times)$
+Let $C$ be an inertial frame, $A$ a moving frame, and $B$ a frame whose
+origin is the point of interest. In $R_A^C$, the lower index identifies
+the source frame and the upper index the destination frame. For position,
+$p_B^A$ points from the origin of $A$ to the origin of $B$ and is
+expressed in $A$. The pose of $B$ in $C$ is therefore
+\begin{equation}\label{eq:pose}
+    R_B^C=R_A^C R_B^A,\qquad
+    p_B^C=p_A^C+R_A^C p_B^A.
+\end{equation}
+For $v_B^A$ and $a_B^A$, the upper index is only the basis of expression:
+these are the physical velocity and acceleration of the origin of $B$
+relative to the inertial frame $C$, expressed in $A$. In particular,
+they need not equal $\dot p_B^A$ and $\ddot p_B^A$.
 
-Теперь рассмотрим различные сценарии преобразования между двумя системами
-координат. В этих сценариях системы координат
-могут быть
+The angular velocity of $A$ relative to $C$, expressed in $A$, is
+$\omega_A^A$. It satisfies $\dot R_A^C=R_A^C\crossop{\omega_A^A}$.
+For a vector with time-varying components $x^A$,
+\[
+    \frac{d}{dt}\bigl(R_A^C x^A\bigr)
+    =R_A^C\bigl(\dot x^A+\omega_A^A\times x^A\bigr).
+\]
+Here and below, a dot over a vector expressed in $A$ differentiates its
+components in $A$. The angular acceleration of $A$ in its own axes is
+$\alpha_A^A=\dot\omega_A^A$, since $\omega_A^A\times\omega_A^A=0$.
+
+Differentiating the position in~\eqref{eq:pose} twice gives the transport
+equations~\cite{mit-transport}:
+\begin{equation}\label{eq:transport}
+    \begin{aligned}
+        v_B^C & =v_A^C
+            +R_A^C\bigl(\dot p_B^A+\omega_A^A\times p_B^A\bigr),\\
+        a_B^C & =a_A^C+R_A^C\bigl(
+            \ddot p_B^A+2\omega_A^A\times\dot p_B^A
+            +\alpha_A^A\times p_B^A\\
+            & \qquad\qquad\qquad
+            +\omega_A^A\times(\omega_A^A\times p_B^A)\bigr).
+    \end{aligned}
+\end{equation}
+The terms inside the acceleration parentheses are the relative, Coriolis,
+tangential, and centripetal accelerations, respectively. The two
+Coriolis contributions come from differentiating $R_A^C\dot p_B^A$ and
+from differentiating $p_B^A$ in $R_A^C(\omega_A^A\times p_B^A)$.
+
+\paragraph{Inverse transport.}
+Recover relative position and relative velocity before recovering
+relative acceleration:
+\[
+    \begin{aligned}
+        p_B^A & ={(R_A^C)}^T(p_B^C-p_A^C),\\
+        \dot p_B^A & ={(R_A^C)}^T(v_B^C-v_A^C)-\omega_A^A\times p_B^A,\\
+        \ddot p_B^A & ={(R_A^C)}^T(a_B^C-a_A^C)
+            -2\omega_A^A\times\dot p_B^A-\alpha_A^A\times p_B^A\\
+            & \quad-\omega_A^A\times(\omega_A^A\times p_B^A).
+    \end{aligned}
+\]
+The Coriolis term uses $\dot p_B^A$, not just the rotated difference
+between the absolute velocities.
+
+\paragraph{Special cases.}
 \begin{itemize}
-    \item неподвижными друг относительно друга
-    \item двигаться с линейной или с угловой или с обеими скоростями
-          друг относительно друга
-    \item иметь нетривиальную матрицу поворота
-    \item иметь матрицу поворота являющуюся случайной величиной
+    \item \textbf{Two points on one rigid body.}
+          The lever arm $p_B^A$ is constant, so $\dot p_B^A=\ddot p_B^A=0$.
+          With a rigid mounting, $R_B^A$ is also constant. Both frames
+          have the same physical angular velocity, though its coordinates
+          differ in the two bases.
+    \item \textbf{Translating reference frame.}
+          If $R_A^C$ is constant, then $\omega_A^A=\alpha_A^A=0$.
+          The reference origin's velocity $v_A^C$ and acceleration
+          $a_A^C$ still contribute.
+    \item \textbf{Constant angular velocity.}
+          If $\alpha_A^A=0$, only the tangential term disappears.
+          The centripetal term may remain, as may the Coriolis term
+          when $\dot p_B^A\ne0$. At an instant when $p_B^A=0$,
+          Coriolis acceleration can still be nonzero.
+    \item \textbf{Frame $B$ rotating relative to $A$.}
+          Let $\omega_{B/A}^A$ denote that relative angular velocity in
+          $A$, so $\dot R_B^A{(R_B^A)}^T=\crossop{\omega_{B/A}^A}$.
+          The angular velocity and angular acceleration of $B$ relative
+          to $C$, expressed in $C$, are
+          \[
+              \begin{aligned}
+                  \omega_B^C & =R_A^C(\omega_A^A+\omega_{B/A}^A),\\
+                  \alpha_B^C & =R_A^C\bigl(\alpha_A^A
+                      +\dot\omega_{B/A}^A+\omega_A^A\times\omega_{B/A}^A\bigr).
+              \end{aligned}
+          \]
+          Rotation of the axes of $B$ about its origin does not itself
+          change the motion of that origin; its trajectory is specified
+          by $p_B^A(t)$.
 \end{itemize}
 
-\subsection{Преобразования позиции для константной замены координат
-    относительно инерциальной системы отсчета
-}
+As a sign check, take $p_B^A=L e_1$ fixed in $A$,
+$\omega_A^A=\Omega e_3$, and $\alpha_A^A=\dot\Omega e_3$. In $A$, the
+velocity correction is $\Omega L e_2$ and the acceleration correction
+is $\dot\Omega L e_2-\Omega^2 L e_1$. With constant angular velocity the
+acceleration correction points towards the axis.
 
-Допустим у нас есть три системы координат $A$, $B$ и $C$,
-причем $C$ -- инерциальная система координат.
-Пусть нам известны поза системы координат $A$ относительно $C$ и $B$
-относительно $A$, надо найти позу системы координат $B$ относительно $C$.
-Будем считать, что поза $A$ в $C$ является случайной величиной, а поза $B$
-в $A$ доподлинно известна. За модельный пример здесь можно
-взять $A=\mbox{imu}$, $B=\mbox{base link}$ и $C=\mbox{map}$.
+\subsection{Uncertainty Model and Covariance Propagation}
 
-Пусть $(\pmb{R}_A^C, \pmb{p}_A^C)$ -- поза $A$ в $C$, тогда
-$$
-    \pmb{R}_A^C=R_A^C(E+[\delta\pmb{\theta}_A^C]_\times),
-    \quad
-    \delta\pmb{\theta}_A^C \sim\mathcal{N}(0, \Sigma_{\delta\theta}^A)
-$$
-$$
-    \pmb{p}_A^C=p_A^C+\delta \pmb{p}_A^C,
-    \quad
-    \delta\pmb{p}_A^C\sim\mathcal{N}(0, \Sigma_{\delta p}^A),
-$$
-Поза $B$ в $C$ описывается формулами
-$$
-    \begin{aligned}
-        \pmb{R}_B^C
-         & =\pmb{R}_A^C R_B^A                                              \\
-         & =R_A^C(E+[\delta\pmb{\theta}_A^C]_\times) R_B^A                 \\
-         & =R_A^C R_B^A(E+[(R_B^A)^T\delta\pmb{\theta}_A^C]_\times)        \\
-        \pmb{p}_B^C
-         & =\pmb{p}_A^C + \pmb{R}_A^C p_B^A                                \\
-         & =p_A^C + \delta \pmb{p}_A^C
-        + R_A^C(E+[\delta\pmb{\theta}_A^C]_\times) p_B^A                   \\
-         & =p_A^C + R_A^C p_B^A
-        + \delta \pmb{p}_A^C + R_A^C [\delta\pmb{\theta}_A^C]_\times p_B^A \\
-         & =p_A^C + R_A^C p_B^A
-        + \delta \pmb{p}_A^C - R_A^C [p_B^A]_\times \delta\pmb{\theta}_A^C \\
-    \end{aligned}
-$$
-Следовательно,
-\begin{equation}
-    \pmb{R}_B^C=R_A^CR_B^A(E+[\delta\pmb{\theta}_B^C]_\times),
-    \quad
-    \delta\pmb{\theta}_B^C \sim\mathcal{N}(0, (R_B^A)^T\Sigma_{\delta\theta}^A R_B^A)
+A tilde marks a random quantity; a quantity without a tilde denotes
+its nominal value. Vector errors are additive, as in
+$\widetilde p_A^C=p_A^C+\delta p_A^C$. Use a right perturbation for
+rotations~\cite{sola}:
+\[
+    \widetilde R_A^C=R_A^C\exp\bigl(\crossop{\delta\theta_A^C}\bigr)
+        =R_A^C\bigl(E+\crossop{\delta\theta_A^C}\bigr)
+          +O\bigl(\lVert\delta\theta_A^C\rVert^2\bigr).
+\]
+The superscript in $\delta\theta_A^C$ identifies the rotation being
+perturbed; the right perturbation itself is expressed in the source
+basis $A$. The exponential is a rotation; the first-order matrix
+$R_A^C(E+\crossop{\delta\theta_A^C})$ generally is not.
+
+For a transformation with Jacobian $J$ at the nominal input, propagate
+the full joint input covariance:
+\begin{equation}\label{eq:cov}
+    \Sigma_{\mathrm{out}}\approx
+        J\Sigma_{\mathrm{in}}J^T.
 \end{equation}
-\begin{equation}
-    \pmb{p}_B^C=p_A^C + R_A^C p_B^A+\delta \pmb{p}_A^C,
-    \quad
-    \delta\pmb{p}_B^C\sim\mathcal{N}(
-    0,
-    \Sigma_{\delta p}^A
-    +R_A^C [p_B^A]_\times \Sigma_{\delta\theta}^A (R_A^C [p_B^A]_\times)^T
-    )
-\end{equation}
+The Jacobian uses additive error coordinates for vectors and local
+right-perturbation coordinates for rotations. Omit the block of any
+input that is known exactly. For dependent inputs, retain the
+off-diagonal covariance blocks. Stacking the output equations before
+propagating the covariance also gives cross-covariances between the
+outputs. Covariance propagation is exact for an affine transformation;
+for a nonlinear transformation, the formula is first order and its
+output need not be Gaussian.
 
+\subsection{Position and Orientation Estimates}
 
-\subsection{Преобразования скорости, угловой скорости и ускорения для
-    константной замены координат между инерциальными
-    системами координат связанными с твердым телом
-}
-
-Допустим у нас есть две инерциальные системы координат $A$ и $B$ связанные с
-некоторым твердым телом. Пускай нам известна некоторая векторная
-велична $\pmb{x}$ в системе координат $A$, и поза системы координат $A$
-относительно $B$. Надо найти $\pmb{x}$ в системе координат $B$. Будем считать,
-что поза $A$ в $B$ доподлинно известна. За модельный пример здесь можно
-взять $A=\mbox{imu}$, $B=\mbox{base link}$.
-
-Пусть
-$$
-    \pmb{x}^A=x^A+\delta \pmb{x}^A,
-    \quad
-    \delta x^A\sim\mathcal{N}(0, \Sigma_{\delta x}^A)
-$$
-Тогда
-$$
+Let $\delta p_A^C$ be the position error of the origin of $A$ in $C$,
+$\delta p_B^A$ the lever-arm error in $A$, and $\delta\theta_B^A$
+the right perturbation of $R_B^A$, expressed in $B$. The linearization
+of~\eqref{eq:pose} is
+\begin{equation}\label{eq:pose-error}
     \begin{aligned}
-        \pmb{x}^B
-         & =R_A^B \pmb{x}^A                    \\
-         & =R_A^B (x^A + \delta \pmb{x}^A)     \\
-         & =R_A^B x^A + R_A^B \delta \pmb{x}^A \\
-    \end{aligned}
-$$
-Следовательно,
-\begin{equation}
-    \pmb{x}^B=R_A^Bx^A+\delta \pmb{x}^B,
-    \quad
-    \delta \pmb{x}^B\sim\mathcal{N}(0, R_A^B \Sigma_{\delta x}^A (R_A^B)^T)
-\end{equation}
-В последней формуле в качестве $\pmb{x}$ можно брать скороть $\pmb{v}$, угловую
-скорость $\pmb{\omega}$ или ускорение $\pmb{a}$.
-
-\subsection{Преобразования скорости, угловой скорости и ускорения для
-    неконстантной замены координат между инерциальными системами
-    координат связанными с твердым телом
-}
-
-Допустим у нас есть две системы координат $A$ и $B$ связанные с некоторым
-твердым телом. Пускай нам известна некоторая векторная велична $\pmb{x}$ в
-системе координат $A$, и поза системы координат $A$ относительно $B$.
-Надо найти $\pmb{x}$ в системе координат $B$. Будем считать, что поза $A$
-в $B$ является случайной величиной. За модельный пример здесь можно
-взять $A=\mbox{imu}$, $B=\mbox{base link}$.
-
-Пусть
-$$
-    \pmb{x}^A=x^A+\delta \pmb{x}^A, \quad \delta x^A\sim\mathcal{N}(0, \Sigma_{\delta x}^A)
-$$
-$$
-    \pmb{R}_A^B=R_A^B(E+[\delta \pmb{\theta}_A^B]_\times),
-    \quad
-    \delta\pmb{\theta}_A^B \sim \mathcal{N}(0, \Sigma_{\delta \theta})
-$$
-Тогда,
-$$
-    \begin{aligned}
-        \pmb{x}^B
-         & =\pmb{R}_A^B \pmb{x}^A                                        \\
-         & =R_A^B (E+[\delta \pmb{\theta}_A^B]) (x^A + \delta \pmb{x}^A) \\
-         & =R_A^B x^A + R_A^B \delta \pmb{x}^A
-        + R_A^B [\delta \pmb{\theta}_A^B]_\times x^A
-        + R_A^B [\delta \pmb{\theta}_A^B]_\times \delta \pmb{x}^A        \\
-         & =R_A^B x^A + R_A^B \delta \pmb{x}^A
-        - R_A^B [x^A]_\times \delta \pmb{\theta}_A^B
-        + o(\Vert \delta\pmb{x}^A \Vert)                                 \\
-    \end{aligned}
-$$
-Следовательно,
-\begin{equation}
-    \pmb{x}^B=R_A^Bx^A+\delta \pmb{x}^B,
-    \quad
-    \delta \pmb{x}^B\sim\mathcal{N}(
-    0,
-    R_A^B \Sigma_{\delta x}^A (R_A^B)^T
-    + R_A^B [x^A]_\times \Sigma_{\delta\theta} (R_A^B [x^A]_\times)^T
-    )
-\end{equation}
-В последней формуле в качестве $\pmb{x}$ можно брать скорость $\pmb{v}$,
-угловую скорость $\pmb{\omega}$ или ускорение $\pmb{a}$.
-
-\subsection{Нахождение скорости точек твердого тела в различных системах координат}
-
-Допустим, у нас есть две системы координат $A$ и $B$ связанные с твердым телом.
-Пусть в некоторой инерциальной системе координат $C$ твердое тело имеет
-угловую скорость $\pmb{\omega}$. Пусть $\pmb{v}_A$ линейная
-скорость начала системы координат $A$ относительно системы координат $C$.
-Аналогично $\pmb{v}_B$ линейная скорость начала системы координат $B$
-относительно системы координат $C$
-
-Так как $A$ и $B$ связаны с одним
-и тем же твердым телом, то $A$ и $B$ будет иметь в системе координат $C$ ту же
-самую угловую скорость. Тогда
-\begin{equation}
-    \pmb{v}_B=\pmb{v}_A+\pmb{\omega} \times \vv{AB}
-\end{equation}
-Мы выведем параметры распределения вектора $\pmb{v}_B$ в базисах
-$A$ и $C$.
-
-За модельный пример здесь можно взять $A=\mbox{imu}$, $B=\mbox{base link}$
-и $C=\mbox{map}$.
-
-Пусть координаты $\pmb{v}_A^A$ вектора $\pmb{v}_A$ в системе координат $A$ имеют
-распределение
-$$
-    \pmb{v}_A^A=v_A^A+\delta \pmb{v}_A^A,
-    \quad
-    \delta \pmb{v}_A^A \sim \mathcal{N}(0, \Sigma_{\delta v}^A)
-$$
-и угловая скорость в системе координат $A$ имеет распределение
-$$
-    \pmb{\omega}^A=\omega^A+\delta \pmb{\omega}^A,
-    \quad
-    \delta \pmb{\omega}^A\sim \mathcal{N}(0, \Sigma_{\delta \omega}^A)
-$$
-Тогда
-$$
-    \begin{aligned}
-        \pmb{v}_B^A
-         & =\pmb{v}_A^A+\pmb{\omega}^A \times p_B^A                 \\
-         & =\pmb{v}_A^A+\delta \pmb{v}_A^A
-        + (\omega^A+\delta \pmb{\omega}^A) \times p_B^A             \\
-         & =\pmb{v}_A^A+ \omega^A\times p_B^A
-        + \delta \pmb{v}_A^A + \delta \pmb{\omega}^A \times p_B^A   \\
-         & =\pmb{v}_A^A+ \omega^A\times p_B^A
-        + \delta \pmb{v}_A^A - [p_B^A]_\times \delta \pmb{\omega}^A \\
-    \end{aligned}
-$$
-Следовательно,
-\begin{equation}
-    \pmb{v}_B^A=\pmb{v}_A^A+ \omega^A\times p_B^A+\delta \pmb{v}_B^A,
-    \quad
-    \delta \pmb{v}_B^A\sim\mathcal{N}(
-    0,
-    \Sigma_{\delta v}^A
-    + [p_B^A]_\times \Sigma_{\delta\omega} ([p_B^A]_\times)^T
-    )
-\end{equation}
-
-Пусть координаты $\pmb{v}_A^C$ вектора $\pmb{v}_A$ в системе координат $C$ имеют
-распределение
-$$
-    \pmb{v}_A^C=v_A^C+\delta \pmb{v}_A^C,
-    \quad
-    \delta \pmb{v}_A^C \sim \mathcal{N}(0, \Sigma_{\delta v_A}^C)
-$$
-и угловая скорость в системе координат $A$ имеет распределение
-$$
-    \pmb{\omega}^A=\omega^A+\delta \omega^A,
-    \quad
-    \delta\omega^A\sim \mathcal{N}(0, \Sigma_{\delta \omega}^A)
-$$
-Будем считать, что матрица перехода от $A$ к $C$ сама является случайной
-величиной с распределением
-$$
-    \pmb{R}_A^C=R_A^C(E+[\delta \pmb{\theta}_A^C]_\times),
-    \quad
-    \delta\pmb{\theta}_A^C \sim \mathcal{N}(0, \Sigma_{\delta \theta})
-$$
-
-Тогда
-$$
-    \begin{aligned}
-        \pmb{v}_B^C
-         & =\pmb{v}_A^C+\pmb{\omega}^C \times \vv{AB}^C                                \\
-         & =\pmb{v}_A^C+\pmb{R}_A^C \pmb{\omega}^A \times \pmb{R}_A^C p_B^A            \\
-         & =\pmb{v}_A^C+\pmb{R}_A^C (\pmb{\omega}^A \times p_B^A)                      \\
-         & =v_A^C + \delta \pmb{v}_A^C + R_A^C (E+[\delta \pmb{\theta}_A^C]_\times)
-        ((\omega^A + \delta \pmb{\omega}^A) \times p_B^A)                              \\
-         & =v_A^C + \delta \pmb{v}_A^C + (R_A^C+R_A^C[\delta \pmb{\theta}_A^C]_\times)
-        (\omega^A \times p_B^A + \delta \pmb{\omega}^A \times p_B^A)                   \\
-         & =v_A^C + \delta \pmb{v}_A^C
-        + R_A^C (\omega^A \times p_B^A)
-        + R_A^C[\delta \pmb{\theta}_A^C]_\times (\omega^A \times p_B^A)
-        + R_A^C (\delta \pmb{\omega}^A \times p_B^A)
-        + R_A^C[\delta \pmb{\theta}_A^C]_\times (\delta \pmb{\omega}^A \times p_B^A)   \\
-         & =v_A^C + R_A^C (\omega^A \times p_B^A)
-        + \delta \pmb{v}_A^C
-        - R_A^C[\omega^A \times p_B^A]_\times \delta \pmb{\theta}_A^C
-        - R_A^C [p_B^A]_\times \delta \pmb{\omega}^A
-        + o(\Vert \delta\pmb{\omega}^A\Vert)
-    \end{aligned}
-$$
-Следовательно,
-\begin{equation}
-    \begin{aligned}
-        \pmb{v}_B^C        & =v_A^C + R_A^C (\omega^A \times p_B^A) + \delta \pmb{v}_B^C, \\
-        \delta \pmb{v}_B^C & \sim\mathcal{N}(
-        0,
-        \Sigma_{\delta v_A}^C
-        +  R_A^C[\omega^A \times p_B^A]_\times \Sigma_{\delta \theta} (R_A^C[\omega^A \times p_B^A]_\times)^T
-        + R_A^C[p_B^A]_\times \Sigma_{\delta\omega}^A (R_A^C[ p_B^A]_\times)^T
-        )
+        \delta p_B^C
+            & \simeq \delta p_A^C-R_A^C\crossop{p_B^A}\delta\theta_A^C
+                        +R_A^C\delta p_B^A,\\
+        \delta\theta_B^C
+            & \simeq {(R_B^A)}^T\delta\theta_A^C+\delta\theta_B^A.
     \end{aligned}
 \end{equation}
+The first row uses $\delta\theta_A^C\times p_B^A
+=-\crossop{p_B^A}\delta\theta_A^C$. The second moves the right perturbation
+of $R_A^C$ across $R_B^A$:
+\[
+    {(R_B^A)}^T\crossop{\delta\theta_A^C}R_B^A
+        =\crossop{{(R_B^A)}^T\delta\theta_A^C}.
+\]
 
-\subsection{Нахождение ускорений точек твердого тела в различных системах координат}
-
-Допустим, у нас есть две системы координат $A$ и $B$ связанные с твердым телом.
-Пусть в некоторой инерциальной системе координат $C$ твердое тело имеет
-угловую скорость $\pmb{\omega}$ и угловое ускорение $\pmb{\epsilon}$.
-Пусть $\pmb{a}_A$ линейное ускорение начала системы координат $A$ относительно
-системы координат $C$. Аналогично $\pmb{a}_B$ линейное ускорение начала
-системы координат $B$ относительно системы координат $C$.
-
-Поскольку $\pmb{v}_B=\pmb{v}_A+\pmb{\omega} \times \vv{AB}$, то
-\begin{equation}
+For a known mounting, $\delta p_B^A=\delta\theta_B^A=0$. If the position
+and orientation errors of $A$ are independent, their marginal output
+covariances are
+\[
     \begin{aligned}
-        \pmb{a}_B
-         & =\frac{d\pmb{v}_B}{dt}                                \\
-         & =\frac{d}{dt} (\pmb{v}_A+\pmb{\omega} \times \vv{AB}) \\
-         & =\frac{d \pmb{v}_A}{dt}
-        + \frac{d}{dt}(\pmb{\omega} \times \vv{AB})              \\
-         & =\pmb{a}_A
-        + \frac{d \pmb{\omega}}{dt} \times \vv{AB}
-        + \pmb{\omega} \times \frac{d}{dt} \vv{AB}               \\
-         & =\pmb{a}_A + \pmb{\epsilon} \times \vv{AB}
-        + \pmb{\omega} \times (\pmb{\omega} \times \vv{AB})      \\
+        \Sigma_{\delta p_B^C}
+            & \approx \Sigma_{\delta p_A^C}
+                +R_A^C\crossop{p_B^A}\Sigma_{\delta\theta_A^C}
+                    {\crossop{p_B^A}}^T{(R_A^C)}^T,\\
+        \Sigma_{\delta\theta_B^C}
+            & \approx {(R_B^A)}^T\Sigma_{\delta\theta_A^C}R_B^A.
+    \end{aligned}
+\]
+Even here, the output position and orientation usually share
+uncertainty: both depend on $\delta\theta_A^C$. For a joint output
+covariance, uncertain mounting, or correlated inputs, apply~\eqref{eq:cov} to both rows of~\eqref{eq:pose-error} together.
+
+\subsection{Changing the Basis of a Physical Vector}
+
+Write $x^C=R_A^C x^A$ for the same physical vector in two bases. Its
+first-order error in $C$ is
+\begin{equation}\label{eq:vector-error}
+    \delta x^C\simeq R_A^C\delta x^A
+        -R_A^C\crossop{x^A}\delta\theta_A^C.
+\end{equation}
+If $R_A^C$ is known, the covariance is exactly
+$R_A^C\Sigma_{\delta x^A}{(R_A^C)}^T$. If the input vector error and
+orientation error are independent, the latter contributes the
+first-order term
+\[
+    R_A^C\crossop{x^A}\Sigma_{\delta\theta_A^C}
+        {\crossop{x^A}}^T{(R_A^C)}^T.
+\]
+Use~\eqref{eq:cov} if the errors are correlated. This applies to
+components of the same physical velocity, angular velocity, or
+acceleration. It does not change the point at which the vector is
+evaluated or differentiate coordinates in a moving frame.
+
+\subsection{Velocity and Acceleration Estimates}
+
+\paragraph{All input vectors expressed in $A$.}
+In $A$, the exact transport equations are
+\[
+    \begin{aligned}
+        v_B^A & = v_A^A + \dot p_B^A+\omega_A^A\times p_B^A,\\
+        a_B^A & = a_A^A+\ddot p_B^A+2\omega_A^A\times\dot p_B^A
+                    +\alpha_A^A\times p_B^A\\
+              & \quad+\omega_A^A\times(\omega_A^A\times p_B^A).
+    \end{aligned}
+\]
+The following two rows give the first-order error of each output.
+The matrix multiplying each input error is its Jacobian block:
+\begin{equation}\label{eq:lever-jac}
+    \begin{aligned}
+        \delta v_B^A & \simeq \delta v_A^A+\delta\dot p_B^A
+            +\crossop{\omega_A^A}\delta p_B^A
+            -\crossop{p_B^A}\delta\omega_A^A,\\
+        \delta a_B^A & \simeq \delta a_A^A+\delta\ddot p_B^A
+            +2\crossop{\omega_A^A}\delta\dot p_B^A
+            -\crossop{p_B^A}\delta\alpha_A^A\\
+            & \quad+\bigl(\crossop{\alpha_A^A}
+                         +{\crossop{\omega_A^A}}^2\bigr)\delta p_B^A\\
+            & \quad-\bigl(\crossop{\omega_A^A\times p_B^A}
+                         +\crossop{\omega_A^A}\crossop{p_B^A}
+                         +2\crossop{\dot p_B^A}\bigr)\delta\omega_A^A.
     \end{aligned}
 \end{equation}
+For example, varying the angular velocity in the centripetal
+term gives
+\[
+    \delta\omega_A^A\times(\omega_A^A\times p_B^A)
+        +\omega_A^A\times(\delta\omega_A^A\times p_B^A).
+\]
+These are the first two contributions in the last Jacobian block
+of~\eqref{eq:lever-jac}; the third comes from the Coriolis term.
+Variation of the lever arm contributes through both the tangential
+and centripetal terms.
 
-Мы выведем параметры распределения вектора $\pmb{a}_B$ в базисах
-$A$ и $C$.
-
-За модельный пример здесь можно взять $A=\mbox{imu}$, $B=\mbox{base link}$
-и $C=\mbox{map}$.
-
-Пусть координаты $\pmb{a}_A^A$ вектора $\pmb{a}_A$ в системе координат $A$ имеют
-распределение
-$$
-    \pmb{a}_A^A=a_A^A+\delta \pmb{a}_A^A,
-    \quad
-    \delta \pmb{a}_A^A \sim \mathcal{N}(0, \Sigma_{\delta a}^A)
-$$
-и угловая скорость в системе координат $A$ имеет распределение
-$$
-    \pmb{\omega}^A=\omega^A+\delta \pmb{\omega}^A,
-    \quad
-    \delta \pmb{\omega}^A\sim \mathcal{N}(0, \Sigma_{\delta \omega}^A)
-$$
-Угловое ускорение будем считать пренебрежимо малым, тогда
-$$
+If the output is needed in $C$, rotate the whole result. The
+orientation-error terms use the complete nominal velocity and
+acceleration of $B$ in $A$:
+\[
     \begin{aligned}
-        \pmb{a}_B^A
-         & =\pmb{a}_A^A+\pmb{\omega}^A \times (\pmb{\omega}^A \times p_B^A)                                                   \\
-         & =a_A^A + \delta \pmb{a}_A^A
-        + (\omega^A+\delta \pmb{\omega}^A) \times ((\omega^A+\delta \pmb{\omega}^A) \times p_B^A)                             \\
-         & =a_A^A + \delta \pmb{a}_A^A
-        + (\omega^A+\delta \pmb{\omega}^A) \times (\omega^A\times p_B^A+\delta \pmb{\omega}^A\times p_B^A)                    \\
-         & =a_A^A + \delta \pmb{a}_A^A
-        + \omega^A \times (\omega^A\times p_B^A)+\delta \pmb{\omega}^A \times (\omega^A\times p_B^A)
-        + \omega^A\times (\delta \pmb{\omega}^A\times p_B^A)+\delta \pmb{\omega}^A \times (\delta \pmb{\omega}^A\times p_B^A) \\
-         & =a_A^A + \omega^A \times (\omega^A\times p_B^A)
-        + \delta \pmb{a}_A^A
-        - (\omega^A\times p_B^A) \times \delta \pmb{\omega}^A
-        - \omega^A\times (p_B^A \times \delta \pmb{\omega}^A)+o(\Vert \delta\omega^A\Vert^2)                                  \\
-         & =a_A^A + \omega^A \times (\omega^A\times p_B^A)
-        + \delta \pmb{a}_A^A
-        - [\omega^A\times p_B^A]_\times \delta \pmb{\omega}^A
-        - [\omega^A]_\times [p_B^A]_\times \delta \pmb{\omega}^A+o(\Vert \delta\omega^A\Vert^2)                               \\
-         & =a_A^A + \omega^A \times (\omega^A\times p_B^A)
-        + \delta \pmb{a}_A^A
-        - ([\omega^A\times p_B^A]_\times + [\omega^A]_\times [p_B^A]_\times) \delta \pmb{\omega}^A
-        +o(\Vert \delta\omega^A\Vert^2)                                                                                       \\
+        \delta v_B^C & \simeq R_A^C\delta v_B^A
+                         -R_A^C\crossop{v_B^A}\delta\theta_A^C,\\
+        \delta a_B^C & \simeq R_A^C\delta a_B^A
+                         -R_A^C\crossop{a_B^A}\delta\theta_A^C.
     \end{aligned}
-$$
-Следовательно,
-\begin{equation}
+\]
+If the output is needed in $B$, the exact basis change of a physical
+vector at $B$ is $x^B={(R_B^A)}^T x^A$. For uncertainty in the mounting
+rotation, its first-order version is
+\[
+    \delta x^B\simeq {(R_B^A)}^T\delta x^A
+        +\crossop{x^B}\delta\theta_B^A.
+\]
+The sign changes from~\eqref{eq:vector-error} because the transpose
+puts the inverse perturbation first.
+
+\paragraph{Reference-origin velocity and acceleration already expressed in $C$.}
+In this case, $v_A^C$ and $a_A^C$ are inputs as they stand. Only the
+correction computed in $A$ is rotated. Applying~\eqref{eq:vector-error} to that correction gives
+\[
     \begin{aligned}
-        \pmb{a}_B^A        & =\pmb{a}_A^A
-        + \omega^A\times (\omega^A \times p_B^A)+\delta \pmb{a}_B^A \\
-        \delta \pmb{a}_B^A & \sim\mathcal{N}(
-        0,
-        \Sigma_{\delta a}^A
-        + ([\omega^A\times p_B^A]_\times + [\omega^A]_\times [p_B^A]_\times)
-        \Sigma_{\delta\omega}^A
-        ([\omega^A\times p_B^A]_\times + [\omega^A]_\times [p_B^A]_\times)^T
-        )
+        \delta v_B^C
+            & \simeq \delta v_A^C+R_A^C\bigl(
+                \delta\dot p_B^A+\crossop{\omega_A^A}\delta p_B^A
+                -\crossop{p_B^A}\delta\omega_A^A\bigr)\\
+            & \quad -R_A^C\crossop{\dot p_B^A+\omega_A^A\times p_B^A}
+                           \delta\theta_A^C,\\[0.4em]
+        \delta a_B^C
+            & \simeq \delta a_A^C+R_A^C\Bigl(
+                \delta\ddot p_B^A+2\crossop{\omega_A^A}\delta\dot p_B^A
+                -\crossop{p_B^A}\delta\alpha_A^A\\
+            & \qquad +\bigl(\crossop{\alpha_A^A}
+                           +{\crossop{\omega_A^A}}^2\bigr)\delta p_B^A\\
+            & \qquad -\bigl(\crossop{\omega_A^A\times p_B^A}
+                           +\crossop{\omega_A^A}\crossop{p_B^A}
+                           +2\crossop{\dot p_B^A}\bigr)\delta\omega_A^A
+                    \Bigr)\\
+            & \quad -R_A^C\crossop{\ddot p_B^A+2\omega_A^A\times\dot p_B^A
+                    +\alpha_A^A\times p_B^A
+                    +\omega_A^A\times(\omega_A^A\times p_B^A)}
+                    \delta\theta_A^C.
     \end{aligned}
-\end{equation}
+\]
+Unlike the all-$A$ case, the explicit orientation block does not contain
+the reference-origin input. Its uncertainty still contributes through
+$\delta a_A^C$ or $\delta v_A^C$. If either of those inputs was obtained
+using the same estimate of $R_A^C$, retain its correlation with
+$\delta\theta_A^C$.
 
-Пусть координаты $\pmb{a}_A^C$ вектора $\pmb{a}_A$ в системе координат $C$ имеют
-распределение
-$$
-    \pmb{a}_A^C=a_A^A+\delta \pmb{a}_A^C,
-    \quad
-    \delta \pmb{a}_A^C \sim \mathcal{N}(0, \Sigma_{\delta a}^C)
-$$
-и угловая скорость в системе координат $A$ имеет распределение
-$$
-    \pmb{\omega}^A=\omega^A+\delta \pmb{\omega}^A,
-    \quad
-    \delta \pmb{\omega}^A\sim \mathcal{N}(0, \Sigma_{\delta \omega}^A)
-$$
-Будем считать, что матрица перехода от $A$ к $C$ сама является случайной
-величиной с распределением
-$$
-    \pmb{R}_A^C=R_A^C(E+[\delta \pmb{\theta}_A^C]_\times),
-    \quad
-    \delta\pmb{\theta}_A^C \sim \mathcal{N}(0, \Sigma_{\delta \theta})
-$$
-Угловое ускорение будем считать пренебрежимо малым, тогда
-$$
-    \small{
-        \begin{aligned}
-            \pmb{a}_B^C
-             & =\pmb{a}_A^C+\pmb{\omega}^C \times (\pmb{\omega}^C \times \vv{AB}^C)                                 \\
-             & =\pmb{a}_A^C+\pmb{R}_A^C \pmb{\omega}^A \times (\pmb{R}_A^C \pmb{\omega}^A \times \pmb{R}_A^C p_B^A) \\
-             & =\pmb{a}_A^C+\pmb{R}_A^C \pmb{\omega}^A \times \pmb{R}_A^C( \pmb{\omega}^A \times p_B^A)             \\
-             & =\pmb{a}_A^C+\pmb{R}_A^C (\pmb{\omega}^A \times ( \pmb{\omega}^A \times p_B^A))                      \\
-             & =\pmb{a}_A^C
-            +R_A^C (E+[\delta \pmb{\theta}_A^C]_\times)
-            ((\omega^A + \delta\pmb{\omega}^A) \times
-            ( (\omega^A + \delta \pmb{\omega}^A) \times p_B^A))                                                     \\
-             & =\pmb{a}_A^C
-            +R_A^C (E+[\delta \pmb{\theta}_A^C]_\times)
-            (\omega^A \times (\omega^A\times p_B^A)
-            +\delta \pmb{\omega}^A \times (\omega^A\times p_B^A)
-            + \omega^A\times (\delta \pmb{\omega}^A\times p_B^A)
-            +\delta \pmb{\omega}^A \times (\delta \pmb{\omega}^A\times p_B^A))                                      \\
-             & =\pmb{a}_A^C
-            + (R_A^C+R_A^C[\delta \pmb{\theta}_A^C]_\times)
-            (\omega^A \times (\omega^A\times p_B^A)
-            - ([\omega^A\times p_B^A]_\times+ [\omega^A]_\times [p_B^A]_\times) \delta \pmb{\omega}^A
-            +o(\Vert\delta \pmb{\omega}^A\Vert^2))                                                                  \\
-             & =\pmb{a}_A^C
-            + R_A^C (\omega^A \times (\omega^A\times p_B^A))
-            + R_A^C[\delta \pmb{\theta}_A^C]_\times (\omega^A \times (\omega^A\times p_B^A))
-            - R_A^C ([\omega^A\times p_B^A]_\times+ [\omega^A]_\times [p_B^A]_\times) \delta \pmb{\omega}^A
-            + o(\Vert\delta \pmb{\omega}^A\Vert)                                                                    \\
-             & =\pmb{a}_A^C
-            + R_A^C (\omega^A \times (\omega^A\times p_B^A))
-            - R_A^C[\omega^A \times (\omega^A\times p_B^A)]_\times \delta \pmb{\theta}_A^C
-            - R_A^C ([\omega^A\times p_B^A]_\times+ [\omega^A]_\times [p_B^A]_\times) \delta \pmb{\omega}^A
-            + o(\Vert\delta \pmb{\omega}^A\Vert)                                                                    \\
-        \end{aligned}
-    }
-$$
-Следовательно,
-\begin{equation}
-    \small{
-        \begin{aligned}
-            \pmb{a}_B^C                         & =a_A^C + R_A^C (\omega^A \times (\omega^A \times p_B^A)) + \delta \pmb{a}_B^C,                                                                                              \\
-            \delta \pmb{a}_B^C                  & \sim\mathcal{N}(0, \widetilde{\Sigma}_{\delta\theta} + \widetilde{\Sigma}_{\delta\omega}^A)                                                                                 \\
-            \widetilde{\Sigma}_{\delta\theta}   & =R_A^C[\omega^A \times (\omega^A\times p_B^A)]_\times\Sigma_{\delta\theta} (R_A^C[\omega^A \times (\omega^A\times p_B^A)]_\times)^T                                         \\
-            \widetilde{\Sigma}_{\delta\omega}^A & =R_A^C ([\omega^A\times p_B^A]_\times+ [\omega^A]_\times [p_B^A]_\times)\Sigma_{\delta\omega}^A (R_A^C ([\omega^A\times p_B^A]_\times+ [\omega^A]_\times [p_B^A]_\times))^T
-        \end{aligned}
-    }
-\end{equation}
+\paragraph{Rigid mounting and known lever arm.}
+For a constant $p_B^A$, set $\dot p_B^A=\ddot p_B^A=0$ and omit their
+error blocks; if the constant lever arm is known exactly, also set
+$\delta p_B^A=0$. In $A$ this gives
+\[
+    \begin{aligned}
+        \delta v_B^A & =\delta v_A^A-\crossop{p_B^A}\delta\omega_A^A,\\
+        \delta a_B^A & \simeq \delta a_A^A-\crossop{p_B^A}\delta\alpha_A^A\\
+            & \quad-\bigl(\crossop{\omega_A^A\times p_B^A}
+                          +\crossop{\omega_A^A}\crossop{p_B^A}\bigr)
+                           \delta\omega_A^A.
+    \end{aligned}
+\]
+The velocity error is exact in this case. A nominal
+$\alpha_A^A=0$ does not imply $\delta\alpha_A^A=0$: omit that input
+only if it is known or its uncertainty is negligible for the
+application. Use~\eqref{eq:cov} with the displayed blocks. For
+example, uncertainty in both $\omega_A^A$ and an angular acceleration
+computed from the same gyro readings need not be independent.
 
+\paragraph{When first-order propagation misses a contribution.}
+For a known lever arm $p_B^A$, suppose $\widetilde\omega_A^A$ has mean
+$\omega_A^A$ and covariance $\Sigma_{\delta\omega_A^A}$. The exact
+mean centripetal correction is
+\[
+    \begin{aligned}
+        \mathbb{E}\bigl[\widetilde\omega_A^A\times
+                  (\widetilde\omega_A^A\times p_B^A)\bigr]
+            & =\omega_A^A\times(\omega_A^A\times p_B^A)\\
+            & \quad+\bigl(\Sigma_{\delta\omega_A^A}
+                  -\operatorname{tr}(\Sigma_{\delta\omega_A^A})E\bigr)p_B^A .
+    \end{aligned}
+\]
+This follows from $x\times(x\times p_B^A)=xx^{T}p_B^A-(x^{T}x)p_B^A$.
+At $\omega_A^A=0$, the first-order angular-velocity block of the
+centripetal term vanishes, but its mean and covariance need not.
+For isotropic covariance $\Sigma_{\delta\omega_A^A}=\sigma^2 E$,
+the mean correction is $-2\sigma^2 p_B^A$. If the lever arm is also
+uncertain, dependence between the inputs can add further contributions.
+When quadratic terms matter, propagate joint samples through the
+original nonlinear formulas rather than relying on a single Jacobian.
+
+\subsection{What an IMU measures}
+
+In this example, $A$ is the IMU frame, $B$ is the robot base frame,
+and $C$ is a local frame treated as inertial. An ideal accelerometer
+measures \emph{specific force}, not the second derivative of position.
+With $g^C$ denoting gravitational acceleration expressed in $C$, the
+accelerometer output in the sensor axes is modeled as~\cite{forster}
+\[
+    f_{\mathrm{meas}}^A={(R_A^C)}^T(a_A^C-g^C)+b_f^A+n_f^A,
+\]
+where $b_f^A$ is the accelerometer bias and $n_f^A$ is the measurement
+noise, both expressed in $A$. To estimate $a_A^C$, subtract the estimated
+bias, rotate the resulting specific force into $C$ using $R_A^C$, and
+add $g^C$. Then use the acceleration transport formula to recover the
+acceleration of the origin of $B$. For a stationary sensor,
+$a_A^C=0$, so the ideal reading is $-{(R_A^C)}^{T}g^C$. This provides a
+check on the sign of the gravity term.
+
+A gyroscope measures the angular velocity of the IMU relative to the
+inertial frame, expressed in the sensor axes, with bias and noise.
+It does not measure angular acceleration directly. The time derivative
+of the bias-free components of $\omega_A^A$ gives the components of
+angular acceleration in $A$: the extra term from the rotation of the
+sensor axes is $\omega_A^A\times\omega_A^A=0$. Numerical differentiation
+amplifies measurement noise. When estimating angular acceleration from
+successive gyroscope readings, account for filtering delay, align the
+timestamps with the other measurements, and retain the cross-covariance
+between the angular velocity and angular acceleration estimates.
+Recovering position and velocity by integration requires initial
+conditions; without independent measurements to correct the estimates,
+integration errors accumulate.
+
+\begin{thebibliography}{9}
+    \bibitem{mit-transport}
+    MIT OpenCourseWare.\ \emph{Relative Motion Using Rotating Axes}.
+    \href{https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec08/}
+         {Dynamics, Lecture L8}.
+
+    \bibitem{sola}
+    J.~Sol\`a.\ \emph{Quaternion Kinematics for the Error-State Kalman Filter}.
+    \href{https://arxiv.org/abs/1711.02508}{arXiv:1711.02508}.
+
+    \bibitem{forster}
+    C.~Forster, L.~Carlone, F.~Dellaert, D.~Scaramuzza.
+    \emph{On-Manifold Preintegration for Real-Time Visual-Inertial Odometry}.
+    \href{https://arxiv.org/abs/1512.02363}{arXiv:1512.02363}.
+\end{thebibliography}
 \end{document}
